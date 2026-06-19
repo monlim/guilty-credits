@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GUILTY — Program Notes</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f5f5;
+      --mid: #888;
+      --rule: #d0d0d0;
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--black);
+      font-family: 'Inter', 'Helvetica Neue', Arial, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.7;
+    }
+
+    /* ── layout ── */
+    .page {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 80px 32px 120px;
+    }
+
+    /* ── header ── */
+    header {
+      margin-bottom: 64px;
+      border-bottom: 1px solid var(--black);
+      padding-bottom: 40px;
+    }
+
+    .title {
+      font-size: clamp(3rem, 10vw, 5.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 0.875rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    /* ── sections ── */
+    section {
+      margin-bottom: 56px;
+    }
+
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 20px;
+    }
+
+    /* ── program note ── */
+    .program-note p {
+      font-size: 1.05rem;
+      line-height: 1.8;
+      margin-bottom: 1.1em;
+    }
+
+    .program-note p:last-child {
+      margin-bottom: 0;
+    }
+
+    .question {
+      font-weight: 700;
+      font-style: italic;
+    }
+
+    .note-footer {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid var(--rule);
+      font-size: 0.9rem;
+      color: #444;
+      line-height: 1.75;
+    }
+
+    /* ── credits table ── */
+    .credits-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .credit-row {
+      display: contents;
+    }
+
+    .credit-row .role,
+    .credit-row .name {
+      padding: 11px 0;
+      font-size: 0.95rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .credit-row .role {
+      color: var(--mid);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding-right: 16px;
+    }
+
+    .credit-row .name {
+      font-weight: 500;
+    }
+
+    /* ── choir ── */
+    .choir-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 32px 40px;
+    }
+
+    .voice-part h3 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .voice-part p {
+      font-size: 0.875rem;
+      color: #555;
+      font-style: italic;
+    }
+
+    /* ── acknowledgments ── */
+    .acknowledgments p {
+      font-size: 0.95rem;
+      line-height: 1.8;
+      margin-bottom: 0.85em;
+      color: #333;
+    }
+
+    .acknowledgments p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* ── sponsors ── */
+    .sponsors-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+    }
+
+    .sponsor-logo {
+      width: 120px;
+      height: 60px;
+      border: 1px solid #ccc;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sponsor-logo img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      filter: grayscale(100%);
+    }
+
+    /* ── footer ── */
+    footer {
+      margin-top: 80px;
+      padding-top: 32px;
+      border-top: 1px solid var(--black);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.75rem;
+      color: var(--mid);
+      letter-spacing: 0.08em;
+    }
+
+    @media (max-width: 480px) {
+      .page { padding: 48px 24px 80px; }
+      .credits-grid { grid-template-columns: 1fr; }
+      .credit-row .role { border-bottom: none; padding-bottom: 2px; }
+      .choir-grid { grid-template-columns: 1fr; gap: 24px; }
+      .sponsors-row { gap: 28px; }
+      footer { flex-direction: column; gap: 8px; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <!-- Header -->
+    <header>
+      <h1 class="title">GUILTY</h1>
+      <p class="subtitle">Program Notes &amp; Credits &nbsp;·&nbsp; ArtJog 2026</p>
+    </header>
+
+    <!-- Program Note -->
+    <section class="program-note">
+      <p class="section-label">Program Note</p>
+
+      <p>What happens when we do wrong?</p>
+
+      <p>Something awakens. Flickers. Roars to life and splits us apart. We try to bury it, but it returns. We try to justify it, but it laughs back. We are all guilty.</p>
+
+      <p class="question">Do you admit it?</p>
+
+      <p>Yet humanity needs guilt. Everyday we see instances of wrongs in the world that are perpetrated by those who do not feel guilty, or who have found a way to reason with it. On a small scale and a large scale, guilt wields its power over the most trivial and profound issues.</p>
+
+      <p>Let us all descend into the garbage of our own conscience.</p>
+
+      <div class="note-footer">
+        This collaboration between Monica Lim, Patrick Hartono, Morgan May and the Serenata Choir from ISI Yogyakarta developed during one intensive week prior to its premiere at ArtJog 2026. We are profoundly grateful to the members of the choir who have given their time and effort to pull off a complex work in a very short space of time. It has been an honour and pleasure to work with you.
+      </div>
+    </section>
+
+    <!-- Credits -->
+    <section>
+      <p class="section-label">Credits</p>
+      <div class="credits-grid">
+        <div class="credit-row">
+          <span class="role">Composers</span>
+          <span class="name">Monica Lim &amp; Morgan May</span>
+        </div>
+        <div class="credit-row">
+          <span class="role">Animation &amp; Lighting Design</span>
+          <span class="name">Patrick Hartono</span>
+        </div>
+        <div class="credit-row">
+          <span class="role">Choral Director</span>
+          <span class="name">Gabriel Syeda</span>
+        </div>
+        <div class="credit-row">
+          <span class="role">Conductor</span>
+          <span class="name">Septina Layan</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Choir -->
+    <section>
+      <p class="section-label">Serenata Choir — ISI Yogyakarta</p>
+      <div class="choir-grid">
+        <div class="voice-part">
+          <h3>Soprano</h3>
+          <p>&nbsp;</p>
+        </div>
+        <div class="voice-part">
+          <h3>Alto</h3>
+          <p>&nbsp;</p>
+        </div>
+        <div class="voice-part">
+          <h3>Tenor</h3>
+          <p>&nbsp;</p>
+        </div>
+        <div class="voice-part">
+          <h3>Bass</h3>
+          <p>&nbsp;</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Acknowledgments -->
+    <section class="acknowledgments">
+      <p class="section-label">Acknowledgments</p>
+      <p>Thank you to ISI Yogyakarta, especially Pak Rektor Dr Iwandi and Dekan Fakultas Seni Pertunjukan Dr I Nyoman Cau Arsana.</p>
+      <p>ArtJog, with special thanks to Pak Heri Pemad, Mas Gading and the ArtJog technical team.</p>
+      <p>Ibu Dewie Bukit and the team from Project Eleven for making it all happen magically.</p>
+    </section>
+
+    <!-- Sponsors -->
+    <section>
+      <p class="section-label">Supported By</p>
+      <div class="sponsors-row">
+        <div class="sponsor-logo">
+          <img src="sponsor1.png" alt="Sponsor 1" />
+        </div>
+        <div class="sponsor-logo">
+          <img src="sponsor2.png" alt="Sponsor 2" />
+        </div>
+        <div class="sponsor-logo">
+          <img src="sponsor3.png" alt="Sponsor 3" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <span>GUILTY &nbsp;·&nbsp; ArtJog 2026</span>
+      <span>Yogyakarta, Indonesia</span>
+    </footer>
+
+  </div>
+</body>
+</html>
